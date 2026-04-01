@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  claude-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: claude-code-web
+    ports:
+      - "3000:3000"
+    volumes:
+      # 工作目录（用于文件访问）
+      - ./workspace:/app/workspace
+      # 数据持久化
+      - ./data:/app/data
+      # 上传文件
+      - ./uploads:/app/uploads
+    environment:
+      # 服务器配置
+      - NODE_ENV=production
+      - PORT=3000
+
+      # 数据库配置（默认 SQLite）
+      - DB_TYPE=sqlite
+      - DB_PATH=/app/data/claude.db
+
+      # Claude Code CLI 路径
+      - CLAUDE_CODE_CLI_PATH=/app/claude-code/dist/cli.js
+
+      # 工作目录
+      - WORK_DIR=/app/workspace
+
+      # JWT 密钥（请修改为实际密钥）
+      - JWT_SECRET=your-secret-key-change-in-production
+
+      # 会话配置
+      - SESSION_TIMEOUT=600000
+
+      # 文件上传配置
+      - MAX_FILE_SIZE=10485760
+      - UPLOAD_DIR=/app/uploads
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # 可选：使用 MySQL 数据库
+  # mysql:
+  #   image: mysql:8.0
+  #   container_name: claude-mysql
+  #   environment:
+  #     - MYSQL_ROOT_PASSWORD=password
+  #     - MYSQL_DATABASE=claude_web
+  #   volumes:
+  #     - mysql-data:/var/lib/mysql
+  #   restart: unless-stopped
+
+  # 可选：使用 PostgreSQL 数据库
+  # postgres:
+  #   image: postgres:15
+  #   container_name: claude-postgres
+  #   environment:
+  #     - POSTGRES_PASSWORD=password
+  #     - POSTGRES_DB=claude_web
+  #   volumes:
+  #     - postgres-data:/var/lib/postgresql/data
+  #   restart: unless-stopped
+
+# 数据卷
+volumes:
+  mysql-data:
+  postgres-data:

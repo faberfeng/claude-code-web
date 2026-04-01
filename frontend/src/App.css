@@ -1,0 +1,259 @@
+/* 全局样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  overflow: hidden;
+}
+
+#root {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4e4e4e;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5e5e5e;
+}
+
+/* Ant Design 暗色主题覆盖 */
+.ant-layout {
+  background: #1e1e1e !important;
+}
+
+.ant-layout-sider {
+  background: #252526 !important;
+}
+
+.ant-layout-content {
+  background: #1e1e1e !important;
+}
+
+/* 卡片样式 */
+.ant-card {
+  background: #2d2d30;
+  border: 1px solid #3e3e3e;
+}
+
+.ant-card-head {
+  background: #2d2d30;
+  border-bottom: 1px solid #3e3e3e;
+}
+
+.ant-card-body {
+  background: #2d2d30;
+}
+
+/* 列表样式 */
+.ant-list-item {
+  background: transparent;
+  border-bottom: 1px solid #2d2d2d;
+}
+
+.ant-list-item:hover {
+  background: #2d2d30;
+}
+
+/* 按钮样式 */
+.ant-btn-primary {
+  background: #007acc;
+  border-color: #007acc;
+}
+
+.ant-btn-primary:hover {
+  background: #008aeb;
+  border-color: #008aeb;
+}
+
+.ant-btn-default {
+  background: #3e3e3e;
+  border-color: #4e4e4e;
+  color: #d4d4d4;
+}
+
+.ant-btn-default:hover {
+  background: #4e4e4e;
+  border-color: #5e5e5e;
+  color: #ffffff;
+}
+
+/* 输入框样式 */
+.ant-input {
+  background: #3e3e3e;
+  border: 1px solid #4e4e4e;
+  color: #d4d4d4;
+}
+
+.ant-input:hover {
+  border-color: #5e5e5e;
+}
+
+.ant-input:focus {
+  border-color: #007acc;
+  box-shadow: 0 0 0 2px rgba(0, 122, 204, 0.2);
+}
+
+.ant-input::placeholder {
+  color: #808080;
+}
+
+/* 折叠面板样式 */
+.ant-collapse {
+  background: transparent;
+  border: none;
+}
+
+.ant-collapse-item {
+  background: #2d2d30;
+  border: 1px solid #3e3e3e;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.ant-collapse-header {
+  color: #d4d4d4;
+}
+
+.ant-collapse-content {
+  background: #2d2d30;
+  border-top: 1px solid #3e3e3e;
+}
+
+.ant-collapse-content-box {
+  color: #d4d4d4;
+}
+
+/* 文本样式 */
+.ant-typography {
+  color: #d4d4d4;
+}
+
+.ant-typography h1,
+.ant-typography h2,
+.ant-typography h3,
+.ant-typography h4,
+.ant-typography h5 {
+  color: #ffffff;
+}
+
+.ant-typography a {
+  color: #007acc;
+}
+
+.ant-typography a:hover {
+  color: #008aeb;
+}
+
+/* 标签样式 */
+.ant-tag {
+  background: #3e3e3e;
+  border: 1px solid #4e4e4e;
+  color: #d4d4d4;
+}
+
+/* 徽章样式 */
+.ant-badge-count {
+  background: #3e3e3e;
+  color: #d4d4d4;
+  border: 1px solid #4e4e4e;
+}
+
+/* 空状态样式 */
+.ant-empty-description {
+  color: #808080;
+}
+
+/* 提示样式 */
+.ant-message {
+  z-index: 9999;
+}
+
+.ant-message-notice-content {
+  background: #2d2d30;
+  color: #d4d4d4;
+  border: 1px solid #3e3e3e;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.ant-message-error .anticon {
+  color: #cd3131;
+}
+
+.ant-message-success .anticon {
+  color: #098658;
+}
+
+.ant-message-warning .anticon {
+  color: #dcdcaa;
+}
+
+.ant-message-info .anticon {
+  color: #007acc;
+}
+
+/* 加载动画 */
+.ant-spin-dot-item {
+  background-color: #007acc;
+}
+
+/* 工具提示样式 */
+.ant-tooltip-inner {
+  background: #2d2d30;
+  color: #d4d4d4;
+  border: 1px solid #3e3e3e;
+}
+
+.ant-tooltip-arrow::before {
+  background: #2d2d30;
+  border: 1px solid #3e3e3e;
+}
+
+/* 终端组件样式 */
+.terminal-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #1e1e1e;
+}
+
+.terminal-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  background: #2d2d2d;
+  border-bottom: 1px solid #3e3e3e;
+}
+
+.terminal-input {
+  padding: 12px;
+  background: #2d2d2d;
+  border-top: 1px solid #3e3e3e;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .ant-layout-sider {
+    display: none;
+  }
+}
